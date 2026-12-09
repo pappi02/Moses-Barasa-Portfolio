@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  /* ── Elements ── */
   const header = document.getElementById('header');
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
@@ -11,124 +10,150 @@
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 860px)');
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ── Header scroll state ── */
   function onScroll() {
-    if (window.scrollY > 40) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
-    }
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* ── Mobile navigation ── */
+  function isMenuOpen() {
+    return navMenu.classList.contains('is-open');
+  }
   function openMenu() {
     navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', 'Close menu');
     navMenu.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('no-scroll');
     navMenu.querySelector('a').focus();
   }
-  function closeMenu() {
+  function closeMenu(returnFocus) {
+    if (!isMenuOpen()) return;
     navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
     navMenu.classList.remove('is-open');
-    document.body.style.overflow = '';
-    navToggle.focus();
+    document.body.classList.remove('no-scroll');
+    if (returnFocus) navToggle.focus();
   }
   navToggle.addEventListener('click', () => {
-    if (navMenu.classList.contains('is-open')) closeMenu(); else openMenu();
+    if (isMenuOpen()) closeMenu(true); else openMenu();
   });
   navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => closeMenu(false));
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
-      closeMenu();
-    }
-  });
+  desktop.addEventListener('change', (e) => { if (e.matches) closeMenu(false); });
 
-  /* ── Smooth scroll for anchors ── */
+  /* ── Smooth scroll for anchors (respects reduced motion) ── */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const id = this.getAttribute('href');
       if (!id || id === '#') return;
       const target = document.querySelector(id);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      if (id === '#main' || id === '#top') {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       }
+      history.replaceState(null, '', id);
     });
   });
 
   /* ── Reveal on scroll ── */
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
 
   /* ── Lightbox ── */
-  const items = Array.from(document.querySelectorAll('[data-index]'));
-  const images = items.map(item => {
-    const img = item.querySelector('img');
+  function largestSrc(figure) {
+    const source = figure.querySelector('source[srcset]');
+    if (source) {
+      const candidates = source.getAttribute('srcset').split(',').map(s => s.trim().split(/\s+/)[0]);
+      const best = candidates[candidates.length - 1];
+      if (best) return best;
+    }
+    const img = figure.querySelector('img');
+    return img ? img.getAttribute('src') : '';
+  }
+
+  const items = Array.from(document.querySelectorAll('.gallery-item'));
+  const images = items.map(el => {
+    const img = el.querySelector('img');
     return {
-      src: img ? img.getAttribute('src') : '',
+      el,
+      src: largestSrc(el),
       alt: img ? img.getAttribute('alt') : '',
-      el: item
+      caption: el.dataset.caption || ''
     };
   }).filter(item => item.src);
 
   let currentIndex = -1;
+  let closeTimer = null;
   let touchStartX = 0;
-  let touchEndX = 0;
+  let touchStartY = 0;
 
-  function openLightbox(index) {
-    if (index < 0 || index >= images.length) return;
-    currentIndex = index;
-    const item = images[index];
+  function show(index) {
+    const n = images.length;
+    currentIndex = (index + n) % n;
+    const item = images[currentIndex];
     lightboxImg.src = item.src;
     lightboxImg.alt = item.alt;
-    lightboxCaption.textContent = item.alt;
-    lightbox.hidden = false;
-    // force reflow for transition
-    requestAnimationFrame(() => {
-      lightbox.classList.add('is-active');
+    lightboxCaption.textContent = item.caption + '  ·  ' + (currentIndex + 1) + ' / ' + n;
+    // Warm the neighbours so arrows feel instant.
+    [currentIndex - 1, currentIndex + 1].forEach(i => {
+      const pre = new Image();
+      pre.src = images[(i + n) % n].src;
     });
-    document.body.style.overflow = 'hidden';
+  }
+
+  function openLightbox(index) {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    show(index);
+    lightbox.hidden = false;
+    requestAnimationFrame(() => lightbox.classList.add('is-active'));
+    document.body.classList.add('no-scroll');
     lightboxClose.focus();
   }
 
   function closeLightbox() {
+    if (lightbox.hidden) return;
     lightbox.classList.remove('is-active');
-    setTimeout(() => {
+    const returnTo = images[currentIndex] && images[currentIndex].el;
+    closeTimer = setTimeout(() => {
       lightbox.hidden = true;
-      lightboxImg.src = '';
+      lightboxImg.src = 'data:,';
       lightboxImg.alt = '';
-      document.body.style.overflow = '';
-      if (currentIndex >= 0 && images[currentIndex] && images[currentIndex].el) {
-        images[currentIndex].el.focus();
-      }
-    }, 350);
+      document.body.classList.remove('no-scroll');
+      closeTimer = null;
+    }, reduceMotion.matches ? 0 : 350);
+    if (returnTo) returnTo.focus({ preventScroll: true });
   }
 
-  function showPrev() {
-    const idx = currentIndex > 0 ? currentIndex - 1 : images.length - 1;
-    openLightbox(idx);
-  }
-  function showNext() {
-    const idx = currentIndex < images.length - 1 ? currentIndex + 1 : 0;
-    openLightbox(idx);
-  }
-
-  items.forEach((item, idx) => {
-    item.addEventListener('click', () => openLightbox(idx));
-    item.addEventListener('keydown', (e) => {
+  images.forEach((item, idx) => {
+    item.el.setAttribute('role', 'button');
+    item.el.setAttribute('tabindex', '0');
+    item.el.setAttribute('aria-label', 'View larger: ' + (item.caption || item.alt));
+    item.el.addEventListener('click', () => openLightbox(idx));
+    item.el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openLightbox(idx);
@@ -137,45 +162,41 @@
   });
 
   lightboxClose.addEventListener('click', closeLightbox);
-  lightboxPrev.addEventListener('click', showPrev);
-  lightboxNext.addEventListener('click', showNext);
-
+  lightboxPrev.addEventListener('click', () => show(currentIndex - 1));
+  lightboxNext.addEventListener('click', () => show(currentIndex + 1));
   lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+    if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) closeLightbox();
   });
 
   document.addEventListener('keydown', (e) => {
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showPrev();
-    if (e.key === 'ArrowRight') showNext();
+    if (!lightbox.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') show(currentIndex - 1);
+      else if (e.key === 'ArrowRight') show(currentIndex + 1);
+      else if (e.key === 'Tab') {
+        const focusables = lightbox.querySelectorAll('button');
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if (e.key === 'Escape' && isMenuOpen()) closeMenu(true);
   });
 
-  /* Touch swipe */
+  /* Touch swipe: horizontal only, so vertical drags don't flip images */
   lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+    touchStartX = e.changedTouches[0].clientX;
+    touchStartY = e.changedTouches[0].clientY;
   }, { passive: true });
   lightbox.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) showNext(); else showPrev();
+    const dx = touchStartX - e.changedTouches[0].clientX;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      show(currentIndex + (dx > 0 ? 1 : -1));
+    } else if (dy < -80 && Math.abs(dy) > Math.abs(dx)) {
+      closeLightbox();
     }
   }, { passive: true });
-
-  /* Focus trap inside lightbox */
-  lightbox.addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab') return;
-    const focusables = lightbox.querySelectorAll('button');
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-
 })();

@@ -302,6 +302,8 @@
     });
     if (gallery) gallery.classList.toggle('is-filtering', cat !== 'all');
     buildImages();
+    var countEl = document.getElementById('galleryCount');
+    if (countEl) countEl.textContent = String(images.length);
     filterButtons.forEach(function (b) {
       var active = b.dataset.filter === cat;
       b.classList.toggle('is-active', active);
@@ -375,8 +377,10 @@
       var name = (contactForm.querySelector('#cf-name').value || '').trim();
       var email = (contactForm.querySelector('#cf-email').value || '').trim();
       var message = (contactForm.querySelector('#cf-message').value || '').trim();
-      var subject = 'Booking enquiry — ' + (name || 'Moses Barasa portfolio');
-      var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      var typeEl = contactForm.querySelector('#cf-type');
+      var type = typeEl ? typeEl.value : '';
+      var subject = 'Booking enquiry' + (type ? ' (' + type + ')' : '') + ' — ' + (name || 'Moses Barasa portfolio');
+      var body = 'Name: ' + name + '\nEmail: ' + email + (type ? '\nShoot type: ' + type : '') + '\n\n' + message;
       var mailto = 'mailto:mosesbarasa17@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       track('form_submit');
       window.location.href = mailto;

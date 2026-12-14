@@ -1301,6 +1301,17 @@ h2 em {
   color: rgba(255, 255, 255, 0.6);
 }
 
+.contact-copy .btn--ghost {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: #fff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.contact-copy .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #fff;
+}
+
 .contact-actions {
   display: flex;
   flex-direction: column;

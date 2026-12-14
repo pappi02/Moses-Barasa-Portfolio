@@ -65,6 +65,20 @@ Change a token once and the whole page follows.
 
 Every `.gallery-item` opens in the lightbox automatically.
 
+## Booking calendar
+
+The "Book" buttons open a Cal.com page (`https://cal.com/moses-barasa`).
+
+To make it live:
+
+1. Create a free account at https://cal.com and choose the username `moses-barasa`
+   (or change the URL in `moses-barasa/index.html` to your username).
+2. Create at least one event type (for example "30 min shoot enquiry").
+3. Replace every `https://cal.com/moses-barasa` in `moses-barasa/index.html` with your
+   real link (hero, header, dock, contact section).
+
+No code beyond the link is needed; the calendar runs on Cal.com.
+
 ## Analytics
 
 Page views are tracked with Vercel Web Analytics (`/_vercel/insights/script.js`, first-party,

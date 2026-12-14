@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbf7f1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-+OUKVWyIe89Sw1xL4BifzSGWYzwaoX/Qhan7jID8TSU='; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-+OUKVWyIe89Sw1xL4BifzSGWYzwaoX/Qhan7jID8TSU='; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://moses-barasa.vercel.app/">
 
 <meta property="og:type" content="website">
@@ -366,13 +366,27 @@
             <p class="contact-lede">Modeling · Editorial · Lifestyle · Fitness</p>
           </div>
 
-          <div class="contact-actions">
-            <a class="btn btn--primary btn--lg" href="mailto:mosesbarasa17@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20Moses%20Barasa" data-track="contact_email_click">mosesbarasa17@gmail.com</a>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" required placeholder="Tell me about the project, dates and location"></textarea>
+            </div>
+            <button class="btn btn--primary btn--lg" type="submit">Send message</button>
+            <p class="form-note">Opens your email app with the message ready to send.</p>
             <div class="contact-row">
               <a class="chip" href="tel:+254708795756" data-track="contact_call_click">+254 708 795 756</a>
-               <a class="chip" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer" data-track="contact_whatsapp_click">WhatsApp</a>
+              <a class="chip" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer" data-track="contact_whatsapp_click">WhatsApp</a>
+              <a class="chip" href="mailto:mosesbarasa17@gmail.com" data-track="contact_email_click">Email</a>
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </section>

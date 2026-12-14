@@ -282,6 +282,26 @@
     }
   }, { once: true });
 
+  /* ── Contact form: open the visitor's email app with a prefilled message ── */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+      var name = (contactForm.querySelector('#cf-name').value || '').trim();
+      var email = (contactForm.querySelector('#cf-email').value || '').trim();
+      var message = (contactForm.querySelector('#cf-message').value || '').trim();
+      var subject = 'Booking enquiry — ' + (name || 'Moses Barasa portfolio');
+      var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      var mailto = 'mailto:mosesbarasa17@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      track('form_submit');
+      window.location.href = mailto;
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
     if (lightbox && !lightbox.hidden) {
       if (e.key === 'Escape') closeLightbox();

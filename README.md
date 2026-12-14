@@ -49,8 +49,8 @@ Change a token once and the whole page follows.
   **If you edit either inline script, recompute its hash.**
 - `vercel.json` sends HSTS, `nosniff`, `DENY` framing, a strict referrer policy and a
   restrictive permissions policy.
-- All external links use `rel="noopener noreferrer"`. The site has no forms or cookies.
-  The only script is Vercel's first-party Web Analytics (see below).
+- All external links use `rel="noopener noreferrer"`. The site has one form (mailto-based, no backend)
+  and no cookies. The only script is Vercel's first-party Web Analytics (see below).
 
 ## Adding or replacing a photo
 
@@ -69,7 +69,8 @@ Every `.gallery-item` opens in the lightbox automatically.
 
 Page views are tracked with Vercel Web Analytics (`/_vercel/insights/script.js`, first-party,
 cookieless). Custom events are sent from `js/main.js` for: `book_click`, `view_work_click`,
-`contact_email_click`, `contact_whatsapp_click`, `contact_call_click`, `lightbox_open`.
+`contact_email_click`, `contact_whatsapp_click`, `contact_call_click`, `lightbox_open`,
+`form_start`, `form_submit`.
 
 To see data, enable Web Analytics in the Vercel project dashboard. No code change needed.
 

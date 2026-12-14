@@ -1822,8 +1822,8 @@ body {
         url("../images/photos/form-mono-1200.avif") type("image/avif"),
         url("../images/photos/form-mono-1200.webp") type("image/webp")
       );
-    background-position: center, 50% top;
-    background-size: cover;
+    background-position: center, right top;
+    background-size: cover, auto 100%;
     background-repeat: no-repeat;
     opacity: 0.85;
     pointer-events: none;

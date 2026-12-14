@@ -1815,14 +1815,14 @@ body {
     background-color: var(--bg);
     background-image:
       linear-gradient(90deg, var(--bg) 0%, var(--bg) 42%, rgba(251, 247, 241, 0.5) 62%, rgba(251, 247, 241, 0.12) 100%),
-      url("../images/photos/final-1200.webp");
+      url("../images/photos/form-mono-1200.webp");
     background-image:
       linear-gradient(90deg, var(--bg) 0%, var(--bg) 42%, rgba(251, 247, 241, 0.5) 62%, rgba(251, 247, 241, 0.12) 100%),
       image-set(
-        url("../images/photos/final-1200.avif") type("image/avif"),
-        url("../images/photos/final-1200.webp") type("image/webp")
+        url("../images/photos/form-mono-1200.avif") type("image/avif"),
+        url("../images/photos/form-mono-1200.webp") type("image/webp")
       );
-    background-position: center, 35% top;
+    background-position: center, 50% top;
     background-size: cover;
     background-repeat: no-repeat;
     opacity: 0.85;

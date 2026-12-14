@@ -1805,6 +1805,7 @@ body {
 
   .hero {
     padding-top: calc(var(--header-h) + 1.75rem);
+    background-color: var(--bg);
   }
 
   .hero-shell {

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Moses Barasa — Model &amp; Athlete, Nairobi</title>
 <meta name="description" content="Moses Barasa is a Nairobi-based emerging model and athlete, combining editorial and lifestyle work with a background in bodybuilding and biotechnology.">
-<meta name="theme-color" content="#f2efe9">
+<meta name="theme-color" content="#fbf7f1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-+OUKVWyIe89Sw1xL4BifzSGWYzwaoX/Qhan7jID8TSU='; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://moses-barasa.vercel.app/">
 
 <meta property="og:type" content="website">
@@ -21,8 +24,8 @@
 <meta name="twitter:description" content="Nairobi-based emerging model and athlete. Editorial, lifestyle and fitness work.">
 <meta name="twitter:image" content="https://moses-barasa.vercel.app/images/og.jpg">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23181817'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='56' fill='%23F3F0EA' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5f2e'/%3E%3Cstop offset='1' stop-color='%23ffb347'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-family='Arial' font-weight='700' font-size='54' fill='%23121016' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sign-off.css">
@@ -45,43 +48,76 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#top" class="nav-brand" aria-label="Moses Barasa, back to top">Moses Barasa</a>
-
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-      </button>
+      <a href="#top" class="nav-brand" aria-label="Moses Barasa, back to top">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">Moses Barasa</span>
+      </a>
 
       <nav class="nav-menu" id="navMenu" aria-label="Primary">
         <a href="#work">Work</a>
         <a href="#profile">Profile</a>
         <a href="#discipline">Discipline</a>
+        <a href="#education">Study</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--sm btn--ghost header-book" href="#contact">Book</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-glow hero-glow--warm" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--cool" aria-hidden="true"></div>
+
       <div class="container hero-shell">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Model / Athlete</p>
+          <p class="pill"><span class="dot" aria-hidden="true"></span>Available for bookings · Nairobi</p>
+
           <h1 class="hero-name">
             <span>Moses</span>
-            <span>Barasa</span>
+            <span class="grad-text">Barasa</span>
           </h1>
-          <p class="hero-location">Nairobi / Kenya</p>
-          <a class="hero-cta" href="#contact">Book Moses</a>
+
+          <p class="hero-lede">Emerging model and athlete. Editorial, campaign and fitness work — built on quiet discipline.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact">Book Moses</a>
+            <a class="btn btn--ghost" href="#work">View work</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt>Age</dt><dd>21</dd></div>
+            <div><dt>Study</dt><dd>04<small>yr</small></dd></div>
+            <div><dt>Based</dt><dd>Nairobi</dd></div>
+          </dl>
         </div>
 
         <figure class="hero-figure reveal">
-          <picture>
-            <source type="image/webp" srcset="images/photos/hero-640.webp 640w, images/photos/hero-1200.webp 854w" sizes="(min-width: 860px) 55vw, 100vw">
-            <img src="images/photos/hero.jpg" alt="Moses Barasa standing full-length on a paved path in a navy graphic T-shirt and pinstripe trousers" width="854" height="1280" loading="eager" fetchpriority="high" decoding="async">
-          </picture>
+          <div class="hero-frame">
+            <picture>
+              <source type="image/webp" srcset="images/photos/hero-640.webp 640w, images/photos/hero-1200.webp 854w" sizes="(min-width: 900px) 46vw, 100vw">
+              <img src="images/photos/hero.jpg" alt="Moses Barasa standing full-length on a paved path in a navy graphic T-shirt and pinstripe trousers" width="854" height="1280" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+            <p class="hero-tag">Editorial / Fitness</p>
+          </div>
         </figure>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Editorial <i>✦</i> Campaign <i>✦</i> Runway <i>✦</i> Fitness <i>✦</i> Lifestyle <i>✦</i> Portraiture <i>✦</i></span>
+          <span>Editorial <i>✦</i> Campaign <i>✦</i> Runway <i>✦</i> Fitness <i>✦</i> Lifestyle <i>✦</i> Portraiture <i>✦</i></span>
+        </div>
       </div>
     </section>
 
@@ -98,12 +134,25 @@
         <div class="section-meta reveal">
           <h2 id="portrait-heading" class="section-meta-title">02 / Portrait</h2>
         </div>
-        <figure class="feature-image gallery-item reveal" data-caption="Editorial — tailoring">
-          <picture>
-            <source type="image/webp" srcset="images/photos/portrait-suit-640.webp 640w, images/photos/portrait-suit-1200.webp 1114w" sizes="(min-width: 1380px) 1380px, 100vw">
-            <img src="images/photos/portrait-suit.jpg" alt="Moses Barasa in a navy suit, white shirt, black tie and aviator sunglasses in front of framed artwork" width="1114" height="1600" loading="lazy" decoding="async">
-          </picture>
-        </figure>
+
+        <div class="portrait-grid">
+          <figure class="feature-image gallery-item reveal" data-caption="Editorial — tailoring">
+            <picture>
+              <source type="image/webp" srcset="images/photos/portrait-suit-640.webp 640w, images/photos/portrait-suit-1200.webp 1114w" sizes="(min-width: 1180px) 760px, 100vw">
+              <img src="images/photos/portrait-suit.jpg" alt="Moses Barasa in a navy suit, white shirt, black tie and aviator sunglasses in front of framed artwork" width="1114" height="1600" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+
+          <aside class="portrait-side reveal">
+            <p class="meta-label">The look</p>
+            <p class="portrait-pull">“Tailoring, sunglasses and a calm frame. He wears the clothes; they do not wear him.”</p>
+            <ul class="tag-list">
+              <li>Tailoring</li>
+              <li>Editorial</li>
+              <li>Studio</li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -111,11 +160,12 @@
       <div class="container form-layout">
         <div class="form-copy reveal">
           <p class="meta-label">03 / Form</p>
-          <h2 id="form-heading">Physical presence.</h2>
+          <h2 id="form-heading">Physical <em>presence.</em></h2>
+          <p class="section-lede">Built in the gym and carried into the frame. Strength shows as ease, not effort.</p>
         </div>
         <figure class="form-image gallery-item reveal" data-caption="Studio — monochrome">
           <picture>
-            <source type="image/webp" srcset="images/photos/form-mono-640.webp 640w, images/photos/form-mono-1200.webp 902w" sizes="(min-width: 860px) 55vw, 100vw">
+            <source type="image/webp" srcset="images/photos/form-mono-640.webp 640w, images/photos/form-mono-1200.webp 902w" sizes="(min-width: 900px) 48vw, 100vw">
             <img src="images/photos/form-mono.jpg" alt="Black-and-white studio portrait of Moses Barasa, shirtless in a black beanie" width="902" height="1600" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -123,9 +173,12 @@
     </section>
 
     <section class="statement section-shell" aria-label="Statement">
-      <div class="container statement-wrap">
-        <p class="statement-word reveal">Quiet</p>
-        <p class="statement-word reveal">discipline.</p>
+      <div class="container">
+        <div class="statement-panel reveal">
+          <p class="statement-word">Quiet</p>
+          <p class="statement-word grad-text">discipline.</p>
+          <p class="statement-note">The same routine that builds a physique builds a picture.</p>
+        </div>
       </div>
     </section>
 
@@ -138,25 +191,25 @@
         <div class="curated-grid">
           <figure class="curated-item tall gallery-item reveal" data-caption="Street — red wall">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-redwall-640.webp 640w, images/photos/sel-redwall-1200.webp 1066w" sizes="(min-width: 860px) 45vw, 100vw">
+              <source type="image/webp" srcset="images/photos/sel-redwall-640.webp 640w, images/photos/sel-redwall-1200.webp 1066w" sizes="(min-width: 900px) 40vw, 100vw">
               <img src="images/photos/sel-redwall.jpg" alt="Moses Barasa in a dark short-sleeved shirt and pinstripe trousers against a red wall" width="1066" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item gallery-item reveal" data-caption="Lifestyle — knit shirt">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-mustard-640.webp 640w, images/photos/sel-mustard-1200.webp 1067w" sizes="(min-width: 860px) 28vw, 100vw">
+              <source type="image/webp" srcset="images/photos/sel-mustard-640.webp 640w, images/photos/sel-mustard-1200.webp 1067w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-mustard.jpg" alt="Moses Barasa in a ribbed mustard shirt and pinstripe trousers outdoors" width="1067" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item gallery-item reveal" data-caption="Street — white shirt">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-whiteshirt-640.webp 640w, images/photos/sel-whiteshirt-1200.webp 890w" sizes="(min-width: 860px) 28vw, 100vw">
+              <source type="image/webp" srcset="images/photos/sel-whiteshirt-640.webp 640w, images/photos/sel-whiteshirt-1200.webp 890w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-whiteshirt.jpg" alt="Moses Barasa in a white shirt, orange beanie and crossbody strap, looking to the side" width="890" height="1280" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item wide gallery-item reveal" data-caption="Lifestyle — on call">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-seated-640.webp 640w, images/photos/sel-seated-1200.webp 841w" sizes="(min-width: 860px) 55vw, 100vw">
+              <source type="image/webp" srcset="images/photos/sel-seated-640.webp 640w, images/photos/sel-seated-1200.webp 841w" sizes="(min-width: 900px) 50vw, 100vw">
               <img src="images/photos/sel-seated.jpg" alt="Moses Barasa seated on a ledge in a black vest and checked trousers, on a phone call" width="841" height="1094" loading="lazy" decoding="async">
             </picture>
           </figure>
@@ -170,18 +223,23 @@
           <p class="meta-label">05 / Lifestyle</p>
           <h2 id="editorial-heading">A composed everyday presence.</h2>
           <p>Clean lines, natural confidence and an understated style grounded in movement, discipline and ease.</p>
+          <ul class="tag-list">
+            <li>Lifestyle</li>
+            <li>Street</li>
+            <li>Natural light</li>
+          </ul>
         </div>
 
         <figure class="editorial-portrait gallery-item reveal" data-caption="Lifestyle — greenery">
           <picture>
-            <source type="image/webp" srcset="images/photos/life-beanie-640.webp 640w, images/photos/life-beanie-1200.webp 853w" sizes="(min-width: 860px) 42vw, 100vw">
+            <source type="image/webp" srcset="images/photos/life-beanie-640.webp 640w, images/photos/life-beanie-1200.webp 853w" sizes="(min-width: 900px) 40vw, 100vw">
             <img src="images/photos/life-beanie.jpg" alt="Moses Barasa with arms crossed in a black T-shirt and red beanie among greenery" width="853" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
 
         <figure class="editorial-figure gallery-item reveal" data-caption="Lifestyle — sepia">
           <picture>
-            <source type="image/webp" srcset="images/photos/life-steps-640.webp 640w, images/photos/life-steps-1200.webp 1200w" sizes="(min-width: 860px) 26vw, 100vw">
+            <source type="image/webp" srcset="images/photos/life-steps-640.webp 640w, images/photos/life-steps-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 100vw">
             <img src="images/photos/life-steps.jpg" alt="Sepia full-length portrait of Moses Barasa in a fitted T-shirt and light trousers on stone steps" width="1200" height="1507" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -192,7 +250,7 @@
       <div class="container profile-layout">
         <figure class="profile-image gallery-item reveal" data-caption="Portrait — profile">
           <picture>
-            <source type="image/webp" srcset="images/photos/profile-640.webp 640w, images/photos/profile-1200.webp 960w" sizes="(min-width: 860px) 46vw, 100vw">
+            <source type="image/webp" srcset="images/photos/profile-640.webp 640w, images/photos/profile-1200.webp 960w" sizes="(min-width: 900px) 44vw, 100vw">
             <img src="images/photos/profile.jpg" alt="Close side profile of Moses Barasa in sunglasses and a brown leather jacket" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -210,6 +268,11 @@
             <div><dt>Institution</dt><dd>Kenyatta University</dd></div>
             <div><dt>Status</dt><dd>Fourth year</dd></div>
           </dl>
+
+          <div class="profile-actions">
+            <a class="btn btn--primary" href="#contact">Start a booking</a>
+            <a class="btn btn--ghost" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -224,36 +287,46 @@
 
         <figure class="discipline-figure gallery-item reveal" data-caption="Training — gym">
           <picture>
-            <source type="image/webp" srcset="images/photos/gym-640.webp 640w, images/photos/gym-1200.webp 960w" sizes="(min-width: 860px) 33vw, 100vw">
+            <source type="image/webp" srcset="images/photos/gym-640.webp 640w, images/photos/gym-1200.webp 960w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/gym.jpg" alt="Moses Barasa shirtless in a gym, smiling, showing a defined physique" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
         <figure class="discipline-figure gallery-item reveal" data-caption="Physique — night">
           <picture>
-            <source type="image/webp" srcset="images/photos/physique-night-640.webp 640w, images/photos/physique-night-1200.webp 1066w" sizes="(min-width: 860px) 33vw, 100vw">
+            <source type="image/webp" srcset="images/photos/physique-night-640.webp 640w, images/photos/physique-night-1200.webp 1066w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/physique-night.jpg" alt="Moses Barasa shirtless at night against palm leaves, showing chest and abdominal definition" width="1066" height="1600" loading="lazy" decoding="async">
           </picture>
         </figure>
         <figure class="discipline-figure gallery-item reveal" data-caption="Physique — monochrome">
           <picture>
-            <source type="image/webp" srcset="images/photos/physique-mono-640.webp 640w, images/photos/physique-mono-1200.webp 739w" sizes="(min-width: 860px) 33vw, 100vw">
-            <img src="images/photos/physique-mono.jpg" alt="Black-and-white portrait of Moses Barasa lifting the hem of a vest to show his abdominals" width="739" height="1287" loading="lazy" decoding="async">
+            <source type="image/webp" srcset="images/photos/physique-mono-640.webp 640w, images/photos/physique-mono-1200.webp 739w" sizes="(min-width: 900px) 30vw, 100vw">
+              <img src="images/photos/physique-mono.jpg" alt="Black-and-white portrait of Moses Barasa lifting the hem of a vest to show his abdominals" width="739" height="1287" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
     </section>
 
-    <section class="education section-shell" aria-labelledby="education-heading">
+    <section class="education section-shell" id="education" aria-labelledby="education-heading">
       <div class="container education-layout">
         <div class="education-copy reveal">
           <p class="meta-label">08 / Education</p>
           <h2 id="education-heading">Current study</h2>
+          <p class="section-lede">Science in the books, discipline in the gym. Both ask for patience.</p>
         </div>
 
         <div class="education-grid reveal">
-          <div class="year-block"><span class="year">04</span><span class="year-label">Year</span></div>
-          <div class="degree-block"><span>BSc</span><span>Biotechnology</span></div>
-          <div class="institution-block"><span>Kenyatta</span><span>University</span></div>
+          <div class="edu-card">
+            <span class="edu-label">Year</span>
+            <span class="edu-value">04</span>
+          </div>
+          <div class="edu-card">
+            <span class="edu-label">Degree</span>
+            <span class="edu-value">BSc <span>Biotechnology</span></span>
+          </div>
+          <div class="edu-card">
+            <span class="edu-label">Institution</span>
+            <span class="edu-value">Kenyatta <span>University</span></span>
+          </div>
         </div>
       </div>
     </section>
@@ -262,7 +335,7 @@
       <div class="container">
         <figure class="final-image gallery-item reveal" data-caption="Editorial — full length">
           <picture>
-            <source type="image/webp" srcset="images/photos/final-640.webp 640w, images/photos/final-1200.webp 960w" sizes="(min-width: 860px) 60vw, 100vw">
+            <source type="image/webp" srcset="images/photos/final-640.webp 640w, images/photos/final-1200.webp 960w" sizes="(min-width: 900px) 58vw, 100vw">
             <img src="images/photos/final.jpg" alt="Full-length portrait of Moses Barasa in a dark shirt and trousers on a tree-lined path" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -270,17 +343,21 @@
     </section>
 
     <section class="contact section-shell" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-layout">
-        <div class="contact-copy reveal">
-          <p class="meta-label">09 / Contact</p>
-          <h2 id="contact-heading">Let's <span>work</span> together.</h2>
-        </div>
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <p class="meta-label meta-label--light">09 / Contact</p>
+            <h2 id="contact-heading">Let's <span class="grad-text">work</span> together.</h2>
+            <p class="contact-lede">Modeling · Editorial · Lifestyle · Fitness</p>
+          </div>
 
-        <div class="contact-info reveal">
-          <p>Modeling · Editorial · Lifestyle · Fitness</p>
-          <a href="mailto:mosesbarasa17@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20Moses%20Barasa">mosesbarasa17@gmail.com</a>
-          <a href="tel:+254708795756">+254 708 795 756</a>
-          <a href="https://wa.me/254708795756" target="_blank" rel="noopener">WhatsApp</a>
+          <div class="contact-actions">
+            <a class="btn btn--primary btn--lg" href="mailto:mosesbarasa17@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20Moses%20Barasa">mosesbarasa17@gmail.com</a>
+            <div class="contact-row">
+              <a class="chip" href="tel:+254708795756">+254 708 795 756</a>
+              <a class="chip" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -288,15 +365,28 @@
 
   <footer class="site-footer">
     <div class="container footer-layout">
-      <p class="footer-name">Moses Barasa</p>
-      <p class="footer-meta">Model / Athlete · Nairobi, Kenya</p>
+      <div class="footer-brand">
+        <p class="footer-name">Moses Barasa</p>
+        <p class="footer-meta">Model / Athlete · Nairobi, Kenya</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#profile">Profile</a>
+        <a href="#contact">Contact</a>
+      </nav>
       <p class="footer-copyright">© <span id="year">2026</span> Moses Barasa</p>
-      <a class="sign-off sign-off--dark" href="https://david-baraka.vercel.app" target="_blank" rel="noopener" aria-label="Crafted by Am.nyongesa. Opens the developer's portfolio in a new tab">
+      <a class="sign-off sign-off--dark" href="https://david-baraka.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Crafted by Am.nyongesa. Opens the developer's portfolio in a new tab">
         <span class="sign-off__symbol" aria-hidden="true"></span>
         <span>crafted by <span class="sign-off__name">Am.nyongesa</span></span>
       </a>
     </div>
   </footer>
+
+  <div class="dock" aria-label="Quick actions">
+    <a class="btn btn--primary btn--sm" href="#contact">Book Moses</a>
+    <a class="dock-link" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="dock-link" href="tel:+254708795756">Call</a>
+  </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>

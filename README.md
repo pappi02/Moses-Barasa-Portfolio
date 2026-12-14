@@ -12,13 +12,45 @@ Static HTML, CSS and vanilla JS. No build step.
 ```
 moses-barasa/
   index.html
-  css/style.css        site styles
+  vercel.json          security and cache headers
+  css/style.css        design system and layout
   css/sign-off.css     developer sign-off in the footer
-  js/main.js           nav, scroll reveal, lightbox
+  js/main.js           nav, scroll progress, active section, reveal, lightbox
   fonts/               Cormorant Garamond 400/500, Manrope 400/500/700 (Latin subset, WOFF2)
   images/photos/       each photo as <name>-640.webp, <name>-1200.webp and <name>.jpg fallback
   images/og.jpg        1200x630 social preview
 ```
+
+## Design system
+
+All colours, radii, shadows and easing live as custom properties at the top of
+`css/style.css`:
+
+- `--bg`, `--surface`, `--ink`, `--muted`, `--line` for the light paper base.
+- `--accent` (tangerine), `--accent-blue`, `--accent-violet`, `--accent-amber`.
+- `--grad` and `--grad-cool` for the bright gradients used on buttons and panels.
+- `--radius*`, `--shadow*`, `--ease`.
+
+Change a token once and the whole page follows.
+
+## Interaction
+
+- Header turns into a blurred bar after scroll; a gradient bar shows reading progress.
+- The nav highlights the section in view.
+- A fixed dock on small screens offers booking, WhatsApp and call.
+- Sections fade up on scroll, with a short stagger.
+- Every gallery image opens a lightbox with keyboard, swipe and focus trap support.
+- All motion respects `prefers-reduced-motion`.
+
+## Security
+
+- A Content-Security-Policy meta tag allows only same-origin assets. The two inline
+  scripts (the `js` class flag and the Person JSON-LD) are allowed by SHA-256 hash.
+  **If you edit either inline script, recompute its hash.**
+- `vercel.json` sends HSTS, `nosniff`, `DENY` framing, a strict referrer policy and a
+  restrictive permissions policy.
+- All external links use `rel="noopener noreferrer"`. The site has no forms, cookies or
+  third-party scripts.
 
 ## Adding or replacing a photo
 
@@ -33,5 +65,7 @@ Every `.gallery-item` opens in the lightbox automatically.
 ```
 cd moses-barasa && python3 -m http.server 8000
 ```
+
+Then open http://127.0.0.1:8000.
 
 © Moses Barasa. Site by David Baraka Nyongesa. All rights reserved — see LICENSE.

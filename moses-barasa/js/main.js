@@ -288,23 +288,19 @@
 
   /* ── Gallery filters ── */
   var currentFilter = 'all';
+  var gallery = document.getElementById('gallery');
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
 
   function applyFilter(cat) {
     currentFilter = cat;
     if (lightbox && !lightbox.hidden) closeLightbox();
+    // Filters only ever touch the portfolio grid, never other sections.
     allItems.forEach(function (el) {
+      if (!gallery || !gallery.contains(el)) return;
       var match = (cat === 'all') || (el.dataset.category === cat);
       el.classList.toggle('is-filtered-out', !match);
     });
-    Array.prototype.forEach.call(document.querySelectorAll('section'), function (sec) {
-      var gis = sec.querySelectorAll('.gallery-item');
-      if (!gis.length) return;
-      var anyVisible = Array.prototype.some.call(gis, function (g) {
-        return !g.classList.contains('is-filtered-out');
-      });
-      sec.classList.toggle('is-section-hidden', !anyVisible);
-    });
+    if (gallery) gallery.classList.toggle('is-filtering', cat !== 'all');
     buildImages();
     filterButtons.forEach(function (b) {
       var active = b.dataset.filter === cat;

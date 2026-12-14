@@ -1822,7 +1822,7 @@ body {
         url("../images/photos/final-1200.avif") type("image/avif"),
         url("../images/photos/final-1200.webp") type("image/webp")
       );
-    background-position: center, 72% center;
+    background-position: center, 72% top;
     background-size: cover;
     background-repeat: no-repeat;
     opacity: 0.85;
@@ -1837,7 +1837,7 @@ body {
   }
 
   .hero-figure {
-    margin-right: -0.5rem;
+    display: none;
   }
 
   .hero-frame img {

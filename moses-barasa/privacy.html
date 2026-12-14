@@ -17,6 +17,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <header class="site-header" id="header">
@@ -29,7 +30,7 @@
     </div>
   </header>
 
-  <main style="padding-top: calc(var(--header-h, 64px) + 2rem);">
+  <main id="main" style="padding-top: calc(var(--header-h, 64px) + 2rem);" tabindex="-1">
     <section class="section-shell">
       <div class="container" style="max-width: 760px;">
         <p class="meta-label">Privacy &amp; Terms</p>
@@ -74,5 +75,7 @@
       <p class="footer-copyright">© 2026 Moses Barasa. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

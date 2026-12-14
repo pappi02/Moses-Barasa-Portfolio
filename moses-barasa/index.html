@@ -140,8 +140,15 @@
           <h2 id="portrait-heading" class="section-meta-title">02 / Portrait</h2>
         </div>
 
+        <div class="filter-bar reveal" role="toolbar" aria-label="Filter work">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
+          <button class="filter-btn" type="button" data-filter="fitness" aria-pressed="false">Fitness</button>
+          <button class="filter-btn" type="button" data-filter="campaign" aria-pressed="false">Campaign</button>
+        </div>
+
         <div class="portrait-grid">
-          <figure class="feature-image gallery-item reveal" data-caption="Editorial — tailoring">
+          <figure class="feature-image gallery-item reveal" data-caption="Editorial — tailoring" data-category="editorial">
             <picture>
               <source type="image/avif" srcset="images/photos/portrait-suit-320.avif 320w, images/photos/portrait-suit-640.avif 640w, images/photos/portrait-suit-1200.avif 1114w" sizes="(min-width: 1180px) 760px, 100vw">
 <source type="image/webp" srcset="images/photos/portrait-suit-320.webp 320w, images/photos/portrait-suit-640.webp 640w, images/photos/portrait-suit-1200.webp 1114w" sizes="(min-width: 1180px) 760px, 100vw">
@@ -169,7 +176,7 @@
           <h2 id="form-heading">Physical <em>presence.</em></h2>
           <p class="section-lede">Built in the gym and carried into the frame. Strength shows as ease, not effort.</p>
         </div>
-        <figure class="form-image gallery-item reveal" data-caption="Studio — monochrome">
+        <figure class="form-image gallery-item reveal" data-caption="Studio — monochrome" data-category="fitness">
           <picture>
             <source type="image/avif" srcset="images/photos/form-mono-320.avif 320w, images/photos/form-mono-640.avif 640w, images/photos/form-mono-1200.avif 902w" sizes="(min-width: 900px) 48vw, 100vw">
 <source type="image/webp" srcset="images/photos/form-mono-320.webp 320w, images/photos/form-mono-640.webp 640w, images/photos/form-mono-1200.webp 902w" sizes="(min-width: 900px) 48vw, 100vw">
@@ -196,28 +203,28 @@
         </div>
 
         <div class="curated-grid">
-          <figure class="curated-item tall gallery-item reveal" data-caption="Street — red wall">
+          <figure class="curated-item tall gallery-item reveal" data-caption="Street — red wall" data-category="campaign">
             <picture>
               <source type="image/avif" srcset="images/photos/sel-redwall-320.avif 320w, images/photos/sel-redwall-640.avif 640w, images/photos/sel-redwall-1200.avif 1066w" sizes="(min-width: 900px) 40vw, 100vw">
 <source type="image/webp" srcset="images/photos/sel-redwall-320.webp 320w, images/photos/sel-redwall-640.webp 640w, images/photos/sel-redwall-1200.webp 1066w" sizes="(min-width: 900px) 40vw, 100vw">
               <img src="images/photos/sel-redwall.jpg" alt="Moses Barasa in a dark short-sleeved shirt and pinstripe trousers against a red wall" width="1066" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
-          <figure class="curated-item gallery-item reveal" data-caption="Lifestyle — knit shirt">
+          <figure class="curated-item gallery-item reveal" data-caption="Lifestyle — knit shirt" data-category="campaign">
             <picture>
               <source type="image/avif" srcset="images/photos/sel-mustard-320.avif 320w, images/photos/sel-mustard-640.avif 640w, images/photos/sel-mustard-1200.avif 1067w" sizes="(min-width: 900px) 26vw, 100vw">
 <source type="image/webp" srcset="images/photos/sel-mustard-320.webp 320w, images/photos/sel-mustard-640.webp 640w, images/photos/sel-mustard-1200.webp 1067w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-mustard.jpg" alt="Moses Barasa in a ribbed mustard shirt and pinstripe trousers outdoors" width="1067" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
-          <figure class="curated-item gallery-item reveal" data-caption="Street — white shirt">
+          <figure class="curated-item gallery-item reveal" data-caption="Street — white shirt" data-category="campaign">
             <picture>
               <source type="image/avif" srcset="images/photos/sel-whiteshirt-320.avif 320w, images/photos/sel-whiteshirt-640.avif 640w, images/photos/sel-whiteshirt-1200.avif 890w" sizes="(min-width: 900px) 26vw, 100vw">
 <source type="image/webp" srcset="images/photos/sel-whiteshirt-320.webp 320w, images/photos/sel-whiteshirt-640.webp 640w, images/photos/sel-whiteshirt-1200.webp 890w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-whiteshirt.jpg" alt="Moses Barasa in a white shirt, orange beanie and crossbody strap, looking to the side" width="890" height="1280" loading="lazy" decoding="async">
             </picture>
           </figure>
-          <figure class="curated-item wide gallery-item reveal" data-caption="Lifestyle — on call">
+          <figure class="curated-item wide gallery-item reveal" data-caption="Lifestyle — on call" data-category="campaign">
             <picture>
               <source type="image/avif" srcset="images/photos/sel-seated-320.avif 320w, images/photos/sel-seated-640.avif 640w, images/photos/sel-seated-1200.avif 841w" sizes="(min-width: 900px) 50vw, 100vw">
 <source type="image/webp" srcset="images/photos/sel-seated-320.webp 320w, images/photos/sel-seated-640.webp 640w, images/photos/sel-seated-1200.webp 841w" sizes="(min-width: 900px) 50vw, 100vw">
@@ -241,7 +248,7 @@
           </ul>
         </div>
 
-        <figure class="editorial-portrait gallery-item reveal" data-caption="Lifestyle — greenery">
+        <figure class="editorial-portrait gallery-item reveal" data-caption="Lifestyle — greenery" data-category="editorial">
           <picture>
             <source type="image/avif" srcset="images/photos/life-beanie-320.avif 320w, images/photos/life-beanie-640.avif 640w, images/photos/life-beanie-1200.avif 853w" sizes="(min-width: 900px) 40vw, 100vw">
 <source type="image/webp" srcset="images/photos/life-beanie-320.webp 320w, images/photos/life-beanie-640.webp 640w, images/photos/life-beanie-1200.webp 853w" sizes="(min-width: 900px) 40vw, 100vw">
@@ -249,7 +256,7 @@
           </picture>
         </figure>
 
-        <figure class="editorial-figure gallery-item reveal" data-caption="Lifestyle — sepia">
+        <figure class="editorial-figure gallery-item reveal" data-caption="Lifestyle — sepia" data-category="editorial">
           <picture>
             <source type="image/avif" srcset="images/photos/life-steps-320.avif 320w, images/photos/life-steps-640.avif 640w, images/photos/life-steps-1200.avif 1200w" sizes="(min-width: 900px) 24vw, 100vw">
 <source type="image/webp" srcset="images/photos/life-steps-320.webp 320w, images/photos/life-steps-640.webp 640w, images/photos/life-steps-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 100vw">
@@ -261,7 +268,7 @@
 
     <section class="profile section-shell" id="profile" aria-labelledby="profile-heading">
       <div class="container profile-layout">
-        <figure class="profile-image gallery-item reveal" data-caption="Portrait — profile">
+        <figure class="profile-image gallery-item reveal" data-caption="Portrait — profile" data-category="editorial">
           <picture>
             <source type="image/avif" srcset="images/photos/profile-320.avif 320w, images/photos/profile-640.avif 640w, images/photos/profile-1200.avif 960w" sizes="(min-width: 900px) 44vw, 100vw">
 <source type="image/webp" srcset="images/photos/profile-320.webp 320w, images/photos/profile-640.webp 640w, images/photos/profile-1200.webp 960w" sizes="(min-width: 900px) 44vw, 100vw">
@@ -299,21 +306,21 @@
           <p>Bodybuilding is part of the structure behind Moses's physical identity, balance and presence.</p>
         </div>
 
-        <figure class="discipline-figure gallery-item reveal" data-caption="Training — gym">
+        <figure class="discipline-figure gallery-item reveal" data-caption="Training — gym" data-category="fitness">
           <picture>
             <source type="image/avif" srcset="images/photos/gym-320.avif 320w, images/photos/gym-640.avif 640w, images/photos/gym-1200.avif 960w" sizes="(min-width: 900px) 30vw, 100vw">
 <source type="image/webp" srcset="images/photos/gym-320.webp 320w, images/photos/gym-640.webp 640w, images/photos/gym-1200.webp 960w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/gym.jpg" alt="Moses Barasa shirtless in a gym, smiling, showing a defined physique" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
-        <figure class="discipline-figure gallery-item reveal" data-caption="Physique — night">
+        <figure class="discipline-figure gallery-item reveal" data-caption="Physique — night" data-category="fitness">
           <picture>
             <source type="image/avif" srcset="images/photos/physique-night-320.avif 320w, images/photos/physique-night-640.avif 640w, images/photos/physique-night-1200.avif 1066w" sizes="(min-width: 900px) 30vw, 100vw">
 <source type="image/webp" srcset="images/photos/physique-night-320.webp 320w, images/photos/physique-night-640.webp 640w, images/photos/physique-night-1200.webp 1066w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/physique-night.jpg" alt="Moses Barasa shirtless at night against palm leaves, showing chest and abdominal definition" width="1066" height="1600" loading="lazy" decoding="async">
           </picture>
         </figure>
-        <figure class="discipline-figure gallery-item reveal" data-caption="Physique — monochrome">
+        <figure class="discipline-figure gallery-item reveal" data-caption="Physique — monochrome" data-category="fitness">
           <picture>
             <source type="image/avif" srcset="images/photos/physique-mono-320.avif 320w, images/photos/physique-mono-640.avif 640w, images/photos/physique-mono-1200.avif 739w" sizes="(min-width: 900px) 30vw, 100vw">
 <source type="image/webp" srcset="images/photos/physique-mono-320.webp 320w, images/photos/physique-mono-640.webp 640w, images/photos/physique-mono-1200.webp 739w" sizes="(min-width: 900px) 30vw, 100vw">
@@ -350,7 +357,7 @@
 
     <section class="final-visual section-shell" aria-label="Closing portrait">
       <div class="container">
-        <figure class="final-image gallery-item reveal" data-caption="Editorial — full length">
+        <figure class="final-image gallery-item reveal" data-caption="Editorial — full length" data-category="editorial">
           <picture>
             <source type="image/avif" srcset="images/photos/final-320.avif 320w, images/photos/final-640.avif 640w, images/photos/final-1200.avif 960w" sizes="(min-width: 900px) 58vw, 100vw">
 <source type="image/webp" srcset="images/photos/final-320.webp 320w, images/photos/final-640.webp 640w, images/photos/final-1200.webp 960w" sizes="(min-width: 900px) 58vw, 100vw">

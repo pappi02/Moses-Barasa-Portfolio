@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+
   var header = document.getElementById('header');
   var scrollBar = document.getElementById('scrollBar');
   var navToggle = document.getElementById('navToggle');
@@ -190,16 +191,32 @@
     return img ? img.getAttribute('src') : '';
   }
 
-  var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
-  var images = items.map(function (el) {
-    var img = el.querySelector('img');
-    return {
-      el: el,
-      src: largestSrc(el),
-      alt: img ? img.getAttribute('alt') : '',
-      caption: el.dataset.caption || ''
-    };
-  }).filter(function (item) { return item.src; });
+  var allItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+  var images = [];
+
+  function buildImages() {
+    images = allItems
+      .filter(function (el) { return !el.classList.contains('is-filtered-out'); })
+      .map(function (el) {
+        var img = el.querySelector('img');
+        return {
+          el: el,
+          src: largestSrc(el),
+          alt: img ? img.getAttribute('alt') : '',
+          caption: el.dataset.caption || ''
+        };
+      })
+      .filter(function (item) { return item.src; });
+  }
+
+  function indexForEl(el) {
+    for (var i = 0; i < images.length; i++) {
+      if (images[i].el === el) return i;
+    }
+    return -1;
+  }
+
+  buildImages();
 
   var currentIndex = -1;
   var closeTimer = null;
@@ -246,17 +263,58 @@
     if (returnTo) returnTo.focus({ preventScroll: true });
   }
 
-  images.forEach(function (item, idx) {
-    item.el.setAttribute('role', 'button');
-    item.el.setAttribute('tabindex', '0');
-    item.el.setAttribute('aria-label', 'View larger: ' + (item.caption || item.alt));
-    item.el.addEventListener('click', function () { track('lightbox_open'); openLightbox(idx); });
-    item.el.addEventListener('keydown', function (e) {
+  allItems.forEach(function (item) {
+    var img = item.querySelector('img');
+    var caption = item.dataset.caption || '';
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', 'View larger: ' + (caption || (img ? img.getAttribute('alt') : '')));
+    item.addEventListener('click', function () {
+      if (item.classList.contains('is-filtered-out')) return;
+      track('lightbox_open');
+      var idx = indexForEl(item);
+      if (idx >= 0) openLightbox(idx);
+    });
+    item.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox(idx);
+        if (item.classList.contains('is-filtered-out')) return;
+        track('lightbox_open');
+        var idx = indexForEl(item);
+        if (idx >= 0) openLightbox(idx);
       }
     });
+  });
+
+  /* ── Gallery filters ── */
+  var currentFilter = 'all';
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+
+  function applyFilter(cat) {
+    currentFilter = cat;
+    if (lightbox && !lightbox.hidden) closeLightbox();
+    allItems.forEach(function (el) {
+      var match = (cat === 'all') || (el.dataset.category === cat);
+      el.classList.toggle('is-filtered-out', !match);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('section'), function (sec) {
+      var gis = sec.querySelectorAll('.gallery-item');
+      if (!gis.length) return;
+      var anyVisible = Array.prototype.some.call(gis, function (g) {
+        return !g.classList.contains('is-filtered-out');
+      });
+      sec.classList.toggle('is-section-hidden', !anyVisible);
+    });
+    buildImages();
+    filterButtons.forEach(function (b) {
+      var active = b.dataset.filter === cat;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyFilter(btn.dataset.filter); });
   });
 
   if (lightbox) {
@@ -357,6 +415,8 @@
       if (e.key === 'Escape') { closeLightbox(); return; }
       if (e.key === 'ArrowLeft') { show(currentIndex - 1); return; }
       if (e.key === 'ArrowRight') { show(currentIndex + 1); return; }
+      if (e.key === 'Home') { show(0); return; }
+      if (e.key === 'End') { show(images.length - 1); return; }
       if (e.key === 'Tab') {
         var focusables = Array.prototype.slice.call(lightbox.querySelectorAll('button, [tabindex]:not([tabindex="-1"])'));
         if (!focusables.length) return;

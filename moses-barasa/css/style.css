@@ -1805,6 +1805,7 @@ body {
 
   .hero {
     padding-top: calc(var(--header-h) + 1.75rem);
+    min-height: 50vh;
   }
 
   .hero::before {
@@ -1813,19 +1814,18 @@ body {
     inset: 0;
     z-index: -2;
     background-color: var(--bg);
-    background-image:
-      linear-gradient(90deg, var(--bg) 0%, var(--bg) 42%, rgba(251, 247, 241, 0.5) 62%, rgba(251, 247, 241, 0.12) 100%),
-      url("../images/photos/form-mono-1200.webp");
-    background-image:
-      linear-gradient(90deg, var(--bg) 0%, var(--bg) 42%, rgba(251, 247, 241, 0.5) 62%, rgba(251, 247, 241, 0.12) 100%),
-      image-set(
-        url("../images/photos/form-mono-1200.avif") type("image/avif"),
-        url("../images/photos/form-mono-1200.webp") type("image/webp")
-      );
-    background-position: center, right top;
-    background-size: cover, auto 100%;
+    background-image: url("../images/photos/form-mono-1200.webp");
+    background-image: image-set(
+      url("../images/photos/form-mono-1200.avif") type("image/avif"),
+      url("../images/photos/form-mono-1200.webp") type("image/webp")
+    );
+    background-position: right top;
+    background-size: 35vw auto;
     background-repeat: no-repeat;
-    opacity: 0.85;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+    opacity: 0.9;
     pointer-events: none;
   }
 

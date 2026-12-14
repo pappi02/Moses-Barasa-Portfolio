@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbf7f1">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-+OUKVWyIe89Sw1xL4BifzSGWYzwaoX/Qhan7jID8TSU='; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-+OUKVWyIe89Sw1xL4BifzSGWYzwaoX/Qhan7jID8TSU='; connect-src 'self'; base-uri 'self'; form-action 'self' mailto: https://buttondown.email; object-src 'none'; upgrade-insecure-requests">
 <link rel="canonical" href="https://moses-barasa.vercel.app/">
 
 <meta property="og:type" content="website">
@@ -389,6 +389,22 @@
             </div>
           </form>
         </div>
+      </div>
+    </section>
+
+    <section class="newsletter section-shell" aria-labelledby="newsletter-heading">
+      <div class="container newsletter-layout reveal">
+        <div>
+          <p class="meta-label">10 / New work</p>
+          <h2 id="newsletter-heading">See new shoots first.</h2>
+          <p class="newsletter-lede">One short email when a new shoot is published. No spam.</p>
+        </div>
+        <form class="newsletter-form" action="https://buttondown.email/api/emails/embed-subscribe/mosesbarasa" method="post" target="popupwindow">
+          <div class="newsletter-row">
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+            <button class="btn btn--primary" type="submit" data-track="newsletter_subscribe">Subscribe</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>

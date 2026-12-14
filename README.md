@@ -65,6 +65,19 @@ Change a token once and the whole page follows.
 
 Every `.gallery-item` opens in the lightbox automatically.
 
+## Newsletter
+
+A "New work" signup uses Buttondown (`https://buttondown.email/mosesbarasa`).
+Subscribers get one short email when a new shoot is published.
+
+To make it live:
+
+1. Create a free account at https://buttondown.email and choose the username `mosesbarasa`
+   (or change the form action in `moses-barasa/index.html`).
+2. Replace `mosesbarasa` in the form action and popup URL with your username.
+
+No code beyond the form is needed; Buttondown handles the emails.
+
 ## Booking calendar
 
 The "Book" buttons open a Cal.com page (`https://cal.com/moses-barasa`).
@@ -84,7 +97,7 @@ No code beyond the link is needed; the calendar runs on Cal.com.
 Page views are tracked with Vercel Web Analytics (`/_vercel/insights/script.js`, first-party,
 cookieless). Custom events are sent from `js/main.js` for: `book_click`, `view_work_click`,
 `contact_email_click`, `contact_whatsapp_click`, `contact_call_click`, `lightbox_open`,
-`form_start`, `form_submit`.
+`form_start`, `form_submit`, `newsletter_subscribe`.
 
 To see data, enable Web Analytics in the Vercel project dashboard. No code change needed.
 

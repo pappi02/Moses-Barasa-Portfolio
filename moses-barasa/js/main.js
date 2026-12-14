@@ -283,6 +283,14 @@
   }, { once: true });
 
   /* ── Contact form: open the visitor's email app with a prefilled message ── */
+  /* ── Newsletter form: open Buttondown confirmation in a new window ── */
+  var newsletterForm = document.querySelector('.newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function () {
+      window.open('https://buttondown.email/mosesbarasa', 'popupwindow');
+    });
+  }
+
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {

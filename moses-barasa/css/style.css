@@ -1805,39 +1805,28 @@ body {
 
   .hero {
     padding-top: calc(var(--header-h) + 1.75rem);
-    min-height: 50vh;
-  }
-
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-color: var(--bg);
-    background-image: url("../images/photos/form-mono-1200.webp");
-    background-image: image-set(
-      url("../images/photos/form-mono-1200.avif") type("image/avif"),
-      url("../images/photos/form-mono-1200.webp") type("image/webp")
-    );
-    background-position: right top;
-    background-size: 35vw auto;
-    background-repeat: no-repeat;
-    mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
-    opacity: 0.9;
-    pointer-events: none;
   }
 
   .hero-shell {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.9fr 1fr;
     align-items: center;
     gap: 3rem;
     padding-bottom: 2.5rem;
   }
 
   .hero-figure {
-    display: none;
+    margin-right: -0.5rem;
+  }
+
+  .hero-frame {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .hero-frame img {
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 78% 88% at 50% 50%, #000 55%, transparent 100%);
   }
 
   .hero-frame img {

@@ -1822,7 +1822,7 @@ body {
         url("../images/photos/final-1200.avif") type("image/avif"),
         url("../images/photos/final-1200.webp") type("image/webp")
       );
-    background-position: center, 72% top;
+    background-position: center, 35% top;
     background-size: cover;
     background-repeat: no-repeat;
     opacity: 0.85;

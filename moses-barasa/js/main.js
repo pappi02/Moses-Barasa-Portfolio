@@ -231,7 +231,7 @@
     item.el.setAttribute('role', 'button');
     item.el.setAttribute('tabindex', '0');
     item.el.setAttribute('aria-label', 'View larger: ' + (item.caption || item.alt));
-    item.el.addEventListener('click', function () { openLightbox(idx); });
+    item.el.addEventListener('click', function () { track('lightbox_open'); openLightbox(idx); });
     item.el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -263,6 +263,24 @@
       }
     }, { passive: true });
   }
+
+  /* ── Lightweight analytics (Vercel Web Analytics) ── */
+  function track(name) {
+    if (typeof window.va === 'function') window.va('event', { name: name });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    track(el.getAttribute('data-track'));
+  }, { capture: true });
+
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+      track('form_start');
+    }
+  }, { once: true });
 
   document.addEventListener('keydown', function (e) {
     if (lightbox && !lightbox.hidden) {

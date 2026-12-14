@@ -764,6 +764,12 @@ figure {
     background-image:
       linear-gradient(180deg, rgba(10, 8, 14, 0.8) 0%, rgba(10, 8, 14, 0.34) 34%, rgba(10, 8, 14, 0.72) 68%, rgba(10, 8, 14, 0.96) 100%),
       url("../images/photos/sel-redwall-640.webp");
+    background-image:
+      linear-gradient(180deg, rgba(10, 8, 14, 0.8) 0%, rgba(10, 8, 14, 0.34) 34%, rgba(10, 8, 14, 0.72) 68%, rgba(10, 8, 14, 0.96) 100%),
+      image-set(
+        url("../images/photos/sel-redwall-640.avif") type("image/avif"),
+        url("../images/photos/sel-redwall-640.webp") type("image/webp")
+      );
     background-position: center, 64% 16%;
     background-size: cover;
     background-repeat: no-repeat;

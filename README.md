@@ -17,7 +17,7 @@ moses-barasa/
   css/sign-off.css     developer sign-off in the footer
   js/main.js           nav, scroll progress, active section, reveal, lightbox
   fonts/               Cormorant Garamond 400/500, Manrope 400/500/700 (Latin subset, WOFF2)
-  images/photos/       each photo as <name>-640.webp, <name>-1200.webp and <name>.jpg fallback
+  images/photos/       each photo as <name>-320/640/1200.{avif,webp} and <name>.jpg fallback
   images/og.jpg        1200x630 social preview
 ```
 
@@ -49,16 +49,29 @@ Change a token once and the whole page follows.
   **If you edit either inline script, recompute its hash.**
 - `vercel.json` sends HSTS, `nosniff`, `DENY` framing, a strict referrer policy and a
   restrictive permissions policy.
-- All external links use `rel="noopener noreferrer"`. The site has no forms, cookies or
-  third-party scripts.
+- All external links use `rel="noopener noreferrer"`. The site has no forms or cookies.
+  The only script is Vercel's first-party Web Analytics (see below).
 
 ## Adding or replacing a photo
 
 1. Export the photo at its full size.
-2. Produce `<name>-640.webp`, `<name>-1200.webp` (or native width if smaller) and `<name>.jpg` (max 1200px wide) in `moses-barasa/images/photos/`.
+2. Produce `<name>-320/640/1200.{avif,webp}` and `<name>.jpg` (max 1200px wide) in
+   `moses-barasa/images/photos/`. A small script can resize the original JPG and write
+   both formats (AVIF quality ~55, WebP quality ~80).
+3. Add an `<avif>` source before the `<webp>` source in the `<picture>`, listing the
+   320/640/1200 widths, and set `width`/`height` on the `<img>` to the largest file's
+   real size. Write alt text that describes the actual photo.
 3. Add a `<figure class="gallery-item reveal" data-caption="…">` with a `<picture>` in `moses-barasa/index.html`, matching the existing blocks. Set `width`/`height` on the `<img>` to the 1200 file's real size, and write alt text that describes the actual photo.
 
 Every `.gallery-item` opens in the lightbox automatically.
+
+## Analytics
+
+Page views are tracked with Vercel Web Analytics (`/_vercel/insights/script.js`, first-party,
+cookieless). Custom events are sent from `js/main.js` for: `book_click`, `view_work_click`,
+`contact_email_click`, `contact_whatsapp_click`, `contact_call_click`, `lightbox_open`.
+
+To see data, enable Web Analytics in the Vercel project dashboard. No code change needed.
 
 ## Local preview
 

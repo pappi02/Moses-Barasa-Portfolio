@@ -45,7 +45,8 @@
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kenyatta University" }
 }
 </script>
-</head>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -66,7 +67,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--sm btn--ghost header-book" href="#contact">Book</a>
+        <a class="btn btn--sm btn--ghost header-book" href="#contact" data-track="book_click">Book</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
           <span class="nav-toggle-line" aria-hidden="true"></span>
         </button>
@@ -91,8 +92,8 @@
           <p class="hero-lede">Emerging model and athlete. Editorial, campaign and fitness work — built on quiet discipline.</p>
 
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#contact">Book Moses</a>
-            <a class="btn btn--ghost" href="#work">View work</a>
+            <a class="btn btn--primary" href="#contact" data-track="book_click">Book Moses</a>
+            <a class="btn btn--ghost" href="#work" data-track="view_work_click">View work</a>
           </div>
 
           <dl class="hero-stats">
@@ -105,7 +106,8 @@
         <figure class="hero-figure reveal">
           <div class="hero-frame">
             <picture>
-              <source type="image/webp" srcset="images/photos/hero-640.webp 640w, images/photos/hero-1200.webp 854w" sizes="(min-width: 900px) 46vw, 100vw">
+              <source type="image/avif" srcset="images/photos/hero-320.avif 320w, images/photos/hero-640.avif 640w, images/photos/hero-1200.avif 854w" sizes="(min-width: 900px) 46vw, 100vw">
+<source type="image/webp" srcset="images/photos/hero-320.webp 320w, images/photos/hero-640.webp 640w, images/photos/hero-1200.webp 854w" sizes="(min-width: 900px) 46vw, 100vw">
               <img src="images/photos/hero.jpg" alt="Moses Barasa standing full-length on a paved path in a navy graphic T-shirt and pinstripe trousers" width="854" height="1280" loading="eager" fetchpriority="high" decoding="async">
             </picture>
             <p class="hero-tag">Editorial / Fitness</p>
@@ -138,7 +140,8 @@
         <div class="portrait-grid">
           <figure class="feature-image gallery-item reveal" data-caption="Editorial — tailoring">
             <picture>
-              <source type="image/webp" srcset="images/photos/portrait-suit-640.webp 640w, images/photos/portrait-suit-1200.webp 1114w" sizes="(min-width: 1180px) 760px, 100vw">
+              <source type="image/avif" srcset="images/photos/portrait-suit-320.avif 320w, images/photos/portrait-suit-640.avif 640w, images/photos/portrait-suit-1200.avif 1114w" sizes="(min-width: 1180px) 760px, 100vw">
+<source type="image/webp" srcset="images/photos/portrait-suit-320.webp 320w, images/photos/portrait-suit-640.webp 640w, images/photos/portrait-suit-1200.webp 1114w" sizes="(min-width: 1180px) 760px, 100vw">
               <img src="images/photos/portrait-suit.jpg" alt="Moses Barasa in a navy suit, white shirt, black tie and aviator sunglasses in front of framed artwork" width="1114" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
@@ -165,7 +168,8 @@
         </div>
         <figure class="form-image gallery-item reveal" data-caption="Studio — monochrome">
           <picture>
-            <source type="image/webp" srcset="images/photos/form-mono-640.webp 640w, images/photos/form-mono-1200.webp 902w" sizes="(min-width: 900px) 48vw, 100vw">
+            <source type="image/avif" srcset="images/photos/form-mono-320.avif 320w, images/photos/form-mono-640.avif 640w, images/photos/form-mono-1200.avif 902w" sizes="(min-width: 900px) 48vw, 100vw">
+<source type="image/webp" srcset="images/photos/form-mono-320.webp 320w, images/photos/form-mono-640.webp 640w, images/photos/form-mono-1200.webp 902w" sizes="(min-width: 900px) 48vw, 100vw">
             <img src="images/photos/form-mono.jpg" alt="Black-and-white studio portrait of Moses Barasa, shirtless in a black beanie" width="902" height="1600" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -191,25 +195,29 @@
         <div class="curated-grid">
           <figure class="curated-item tall gallery-item reveal" data-caption="Street — red wall">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-redwall-640.webp 640w, images/photos/sel-redwall-1200.webp 1066w" sizes="(min-width: 900px) 40vw, 100vw">
+              <source type="image/avif" srcset="images/photos/sel-redwall-320.avif 320w, images/photos/sel-redwall-640.avif 640w, images/photos/sel-redwall-1200.avif 1066w" sizes="(min-width: 900px) 40vw, 100vw">
+<source type="image/webp" srcset="images/photos/sel-redwall-320.webp 320w, images/photos/sel-redwall-640.webp 640w, images/photos/sel-redwall-1200.webp 1066w" sizes="(min-width: 900px) 40vw, 100vw">
               <img src="images/photos/sel-redwall.jpg" alt="Moses Barasa in a dark short-sleeved shirt and pinstripe trousers against a red wall" width="1066" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item gallery-item reveal" data-caption="Lifestyle — knit shirt">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-mustard-640.webp 640w, images/photos/sel-mustard-1200.webp 1067w" sizes="(min-width: 900px) 26vw, 100vw">
+              <source type="image/avif" srcset="images/photos/sel-mustard-320.avif 320w, images/photos/sel-mustard-640.avif 640w, images/photos/sel-mustard-1200.avif 1067w" sizes="(min-width: 900px) 26vw, 100vw">
+<source type="image/webp" srcset="images/photos/sel-mustard-320.webp 320w, images/photos/sel-mustard-640.webp 640w, images/photos/sel-mustard-1200.webp 1067w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-mustard.jpg" alt="Moses Barasa in a ribbed mustard shirt and pinstripe trousers outdoors" width="1067" height="1600" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item gallery-item reveal" data-caption="Street — white shirt">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-whiteshirt-640.webp 640w, images/photos/sel-whiteshirt-1200.webp 890w" sizes="(min-width: 900px) 26vw, 100vw">
+              <source type="image/avif" srcset="images/photos/sel-whiteshirt-320.avif 320w, images/photos/sel-whiteshirt-640.avif 640w, images/photos/sel-whiteshirt-1200.avif 890w" sizes="(min-width: 900px) 26vw, 100vw">
+<source type="image/webp" srcset="images/photos/sel-whiteshirt-320.webp 320w, images/photos/sel-whiteshirt-640.webp 640w, images/photos/sel-whiteshirt-1200.webp 890w" sizes="(min-width: 900px) 26vw, 100vw">
               <img src="images/photos/sel-whiteshirt.jpg" alt="Moses Barasa in a white shirt, orange beanie and crossbody strap, looking to the side" width="890" height="1280" loading="lazy" decoding="async">
             </picture>
           </figure>
           <figure class="curated-item wide gallery-item reveal" data-caption="Lifestyle — on call">
             <picture>
-              <source type="image/webp" srcset="images/photos/sel-seated-640.webp 640w, images/photos/sel-seated-1200.webp 841w" sizes="(min-width: 900px) 50vw, 100vw">
+              <source type="image/avif" srcset="images/photos/sel-seated-320.avif 320w, images/photos/sel-seated-640.avif 640w, images/photos/sel-seated-1200.avif 841w" sizes="(min-width: 900px) 50vw, 100vw">
+<source type="image/webp" srcset="images/photos/sel-seated-320.webp 320w, images/photos/sel-seated-640.webp 640w, images/photos/sel-seated-1200.webp 841w" sizes="(min-width: 900px) 50vw, 100vw">
               <img src="images/photos/sel-seated.jpg" alt="Moses Barasa seated on a ledge in a black vest and checked trousers, on a phone call" width="841" height="1094" loading="lazy" decoding="async">
             </picture>
           </figure>
@@ -232,14 +240,16 @@
 
         <figure class="editorial-portrait gallery-item reveal" data-caption="Lifestyle — greenery">
           <picture>
-            <source type="image/webp" srcset="images/photos/life-beanie-640.webp 640w, images/photos/life-beanie-1200.webp 853w" sizes="(min-width: 900px) 40vw, 100vw">
+            <source type="image/avif" srcset="images/photos/life-beanie-320.avif 320w, images/photos/life-beanie-640.avif 640w, images/photos/life-beanie-1200.avif 853w" sizes="(min-width: 900px) 40vw, 100vw">
+<source type="image/webp" srcset="images/photos/life-beanie-320.webp 320w, images/photos/life-beanie-640.webp 640w, images/photos/life-beanie-1200.webp 853w" sizes="(min-width: 900px) 40vw, 100vw">
             <img src="images/photos/life-beanie.jpg" alt="Moses Barasa with arms crossed in a black T-shirt and red beanie among greenery" width="853" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
 
         <figure class="editorial-figure gallery-item reveal" data-caption="Lifestyle — sepia">
           <picture>
-            <source type="image/webp" srcset="images/photos/life-steps-640.webp 640w, images/photos/life-steps-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 100vw">
+            <source type="image/avif" srcset="images/photos/life-steps-320.avif 320w, images/photos/life-steps-640.avif 640w, images/photos/life-steps-1200.avif 1200w" sizes="(min-width: 900px) 24vw, 100vw">
+<source type="image/webp" srcset="images/photos/life-steps-320.webp 320w, images/photos/life-steps-640.webp 640w, images/photos/life-steps-1200.webp 1200w" sizes="(min-width: 900px) 24vw, 100vw">
             <img src="images/photos/life-steps.jpg" alt="Sepia full-length portrait of Moses Barasa in a fitted T-shirt and light trousers on stone steps" width="1200" height="1507" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -250,7 +260,8 @@
       <div class="container profile-layout">
         <figure class="profile-image gallery-item reveal" data-caption="Portrait — profile">
           <picture>
-            <source type="image/webp" srcset="images/photos/profile-640.webp 640w, images/photos/profile-1200.webp 960w" sizes="(min-width: 900px) 44vw, 100vw">
+            <source type="image/avif" srcset="images/photos/profile-320.avif 320w, images/photos/profile-640.avif 640w, images/photos/profile-1200.avif 960w" sizes="(min-width: 900px) 44vw, 100vw">
+<source type="image/webp" srcset="images/photos/profile-320.webp 320w, images/photos/profile-640.webp 640w, images/photos/profile-1200.webp 960w" sizes="(min-width: 900px) 44vw, 100vw">
             <img src="images/photos/profile.jpg" alt="Close side profile of Moses Barasa in sunglasses and a brown leather jacket" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -287,19 +298,22 @@
 
         <figure class="discipline-figure gallery-item reveal" data-caption="Training — gym">
           <picture>
-            <source type="image/webp" srcset="images/photos/gym-640.webp 640w, images/photos/gym-1200.webp 960w" sizes="(min-width: 900px) 30vw, 100vw">
+            <source type="image/avif" srcset="images/photos/gym-320.avif 320w, images/photos/gym-640.avif 640w, images/photos/gym-1200.avif 960w" sizes="(min-width: 900px) 30vw, 100vw">
+<source type="image/webp" srcset="images/photos/gym-320.webp 320w, images/photos/gym-640.webp 640w, images/photos/gym-1200.webp 960w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/gym.jpg" alt="Moses Barasa shirtless in a gym, smiling, showing a defined physique" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
         <figure class="discipline-figure gallery-item reveal" data-caption="Physique — night">
           <picture>
-            <source type="image/webp" srcset="images/photos/physique-night-640.webp 640w, images/photos/physique-night-1200.webp 1066w" sizes="(min-width: 900px) 30vw, 100vw">
+            <source type="image/avif" srcset="images/photos/physique-night-320.avif 320w, images/photos/physique-night-640.avif 640w, images/photos/physique-night-1200.avif 1066w" sizes="(min-width: 900px) 30vw, 100vw">
+<source type="image/webp" srcset="images/photos/physique-night-320.webp 320w, images/photos/physique-night-640.webp 640w, images/photos/physique-night-1200.webp 1066w" sizes="(min-width: 900px) 30vw, 100vw">
             <img src="images/photos/physique-night.jpg" alt="Moses Barasa shirtless at night against palm leaves, showing chest and abdominal definition" width="1066" height="1600" loading="lazy" decoding="async">
           </picture>
         </figure>
         <figure class="discipline-figure gallery-item reveal" data-caption="Physique — monochrome">
           <picture>
-            <source type="image/webp" srcset="images/photos/physique-mono-640.webp 640w, images/photos/physique-mono-1200.webp 739w" sizes="(min-width: 900px) 30vw, 100vw">
+            <source type="image/avif" srcset="images/photos/physique-mono-320.avif 320w, images/photos/physique-mono-640.avif 640w, images/photos/physique-mono-1200.avif 739w" sizes="(min-width: 900px) 30vw, 100vw">
+<source type="image/webp" srcset="images/photos/physique-mono-320.webp 320w, images/photos/physique-mono-640.webp 640w, images/photos/physique-mono-1200.webp 739w" sizes="(min-width: 900px) 30vw, 100vw">
               <img src="images/photos/physique-mono.jpg" alt="Black-and-white portrait of Moses Barasa lifting the hem of a vest to show his abdominals" width="739" height="1287" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -335,7 +349,8 @@
       <div class="container">
         <figure class="final-image gallery-item reveal" data-caption="Editorial — full length">
           <picture>
-            <source type="image/webp" srcset="images/photos/final-640.webp 640w, images/photos/final-1200.webp 960w" sizes="(min-width: 900px) 58vw, 100vw">
+            <source type="image/avif" srcset="images/photos/final-320.avif 320w, images/photos/final-640.avif 640w, images/photos/final-1200.avif 960w" sizes="(min-width: 900px) 58vw, 100vw">
+<source type="image/webp" srcset="images/photos/final-320.webp 320w, images/photos/final-640.webp 640w, images/photos/final-1200.webp 960w" sizes="(min-width: 900px) 58vw, 100vw">
             <img src="images/photos/final.jpg" alt="Full-length portrait of Moses Barasa in a dark shirt and trousers on a tree-lined path" width="960" height="1280" loading="lazy" decoding="async">
           </picture>
         </figure>
@@ -352,10 +367,10 @@
           </div>
 
           <div class="contact-actions">
-            <a class="btn btn--primary btn--lg" href="mailto:mosesbarasa17@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20Moses%20Barasa">mosesbarasa17@gmail.com</a>
+            <a class="btn btn--primary btn--lg" href="mailto:mosesbarasa17@gmail.com?subject=Booking%20enquiry%20%E2%80%94%20Moses%20Barasa" data-track="contact_email_click">mosesbarasa17@gmail.com</a>
             <div class="contact-row">
-              <a class="chip" href="tel:+254708795756">+254 708 795 756</a>
-              <a class="chip" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="chip" href="tel:+254708795756" data-track="contact_call_click">+254 708 795 756</a>
+               <a class="chip" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer" data-track="contact_whatsapp_click">WhatsApp</a>
             </div>
           </div>
         </div>
@@ -383,9 +398,9 @@
   </footer>
 
   <div class="dock" aria-label="Quick actions">
-    <a class="btn btn--primary btn--sm" href="#contact">Book Moses</a>
-    <a class="dock-link" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a class="dock-link" href="tel:+254708795756">Call</a>
+    <a class="btn btn--primary btn--sm" href="#contact" data-track="book_click">Book Moses</a>
+    <a class="dock-link" href="https://wa.me/254708795756" target="_blank" rel="noopener noreferrer" data-track="contact_whatsapp_click">WhatsApp</a>
+    <a class="dock-link" href="tel:+254708795756" data-track="contact_call_click">Call</a>
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
